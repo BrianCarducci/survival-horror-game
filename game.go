@@ -11,7 +11,7 @@ type Game struct {
 func NewGame() Game {
 	return Game{
 		Camera: rl.Camera3D{
-			Position:   rl.NewVector3(0, 5, 10),
+			Position:   rl.NewVector3(0, 1, 4),
 			Target:     rl.NewVector3(0, 0, 0),
 			Up:         rl.NewVector3(0, 1, 0),
 			Fovy:       45,
@@ -23,24 +23,25 @@ func NewGame() Game {
 }
 
 func (g *Game) Update(dt float32) {
-	if rl.IsKeyDown(rl.KeyRight) || rl.IsKeyDown(rl.KeyD) {
-		rl.CameraMoveRight(&g.Camera, g.MoveSpeed*dt, 0)
-	}
-	if rl.IsKeyDown(rl.KeyLeft) || rl.IsKeyDown(rl.KeyA) {
-		rl.CameraMoveRight(&g.Camera, -g.MoveSpeed*dt, 0)
-	}
-	if rl.IsKeyDown(rl.KeyUp) || rl.IsKeyDown(rl.KeyW) {
-		rl.CameraMoveForward(&g.Camera, g.MoveSpeed*dt, 0)
-	}
-	if rl.IsKeyDown(rl.KeyDown) || rl.IsKeyDown(rl.KeyS) {
-		rl.CameraMoveForward(&g.Camera, -g.MoveSpeed*dt, 0)
-	}
-	if rl.IsKeyDown(rl.KeyE) {
-		rl.CameraYaw(&g.Camera, -g.YawSpeed*dt, 0)
-	}
-	if rl.IsKeyDown(rl.KeyQ) {
-		rl.CameraYaw(&g.Camera, g.YawSpeed*dt, 0)
-	}
+	// if rl.IsKeyDown(rl.KeyRight) || rl.IsKeyDown(rl.KeyD) {
+	// 	rl.CameraMoveRight(&g.Camera, g.MoveSpeed*dt, 1)
+	// }
+	// if rl.IsKeyDown(rl.KeyLeft) || rl.IsKeyDown(rl.KeyA) {
+	// 	rl.CameraMoveRight(&g.Camera, -g.MoveSpeed*dt, 1)
+	// }
+	// if rl.IsKeyDown(rl.KeyUp) || rl.IsKeyDown(rl.KeyW) {
+	// 	rl.CameraMoveForward(&g.Camera, g.MoveSpeed*dt, 1)
+	// }
+	// if rl.IsKeyDown(rl.KeyDown) || rl.IsKeyDown(rl.KeyS) {
+	// 	rl.CameraMoveForward(&g.Camera, -g.MoveSpeed*dt, 1)
+	// }
+	// if rl.IsKeyDown(rl.KeyE) {
+	// 	rl.CameraYaw(&g.Camera, -g.YawSpeed*dt, 1)
+	// }
+	// if rl.IsKeyDown(rl.KeyQ) {
+	// 	rl.CameraYaw(&g.Camera, g.YawSpeed*dt, 1)
+	// }
+	rl.UpdateCamera(&g.Camera, rl.CameraFirstPerson)
 }
 
 func (g *Game) Draw() {
@@ -48,8 +49,19 @@ func (g *Game) Draw() {
 
 	rl.BeginMode3D(g.Camera)
 
-	rl.DrawGrid(10, 1)
-	rl.DrawCube(rl.NewVector3(0, 0.5, 0), 5, 5, 5, rl.Red)
+	rl.DrawGrid(12, 1)
+
+	// floor
+	rl.DrawCube(rl.NewVector3(0, -0.1, 0), 12, 0.2, 12, rl.DarkBrown)
+
+	// ceiling
+	rl.DrawCube(rl.NewVector3(0, 6, 0), 12, 0.2, 12, rl.Beige)
+
+	//walls
+	rl.DrawCube(rl.NewVector3(5.9, 2.95, 0), 0.2, 5.9, 12, rl.Brown)
+	rl.DrawCube(rl.NewVector3(-5.9, 2.95, 0), 0.2, 5.9, 12, rl.Brown)
+	rl.DrawCube(rl.NewVector3(0, 2.95, 5.9), 12, 5.9, 0.2, rl.Brown)
+	rl.DrawCube(rl.NewVector3(0, 2.95, -5.9), 12, 5.9, 0.2, rl.Brown)
 
 	rl.EndMode3D()
 
