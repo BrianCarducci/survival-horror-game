@@ -8,7 +8,7 @@ func main() {
 
 	rl.SetTargetFPS(60)
 
-	speed := float32(300)
+	speed := float32(10)
 
 	x := float32(300)
 	y := float32(300)
@@ -26,17 +26,27 @@ func main() {
 
 		dt := rl.GetFrameTime()
 
-		if rl.IsKeyDown(rl.KeyRight) {
-			x += speed * dt
+		if rl.IsKeyDown(rl.KeyRight) || rl.IsKeyDown(rl.KeyD) {
+			// x += speed * dt
+			rl.CameraMoveRight(&camera, speed*dt, 1)
 		}
-		if rl.IsKeyDown(rl.KeyLeft) {
-			x -= speed * dt
+		if rl.IsKeyDown(rl.KeyLeft) || rl.IsKeyDown(rl.KeyA) {
+			// x -= speed * dt
+			rl.CameraMoveRight(&camera, -speed*dt, 1)
 		}
-		if rl.IsKeyDown(rl.KeyUp) {
-			y -= speed * dt
+		if rl.IsKeyDown(rl.KeyUp) || rl.IsKeyDown(rl.KeyW) {
+			// y -= speed * dt
+			rl.CameraMoveForward(&camera, speed*dt, 1)
 		}
-		if rl.IsKeyDown(rl.KeyDown) {
-			y += speed * dt
+		if rl.IsKeyDown(rl.KeyDown) || rl.IsKeyDown(rl.KeyS) {
+			// y += speed * dt
+			rl.CameraMoveForward(&camera, -speed*dt, 1)
+		}
+		if rl.IsKeyDown(rl.KeyE) {
+			rl.CameraYaw(&camera, 1.5*dt, 0)
+		}
+		if rl.IsKeyDown(rl.KeyQ) {
+			rl.CameraYaw(&camera, -1.5*dt, 0)
 		}
 
 		rl.ClearBackground(rl.DarkGray)
